@@ -1,5 +1,5 @@
 // Written by tools/update-offline.ps1. Do not edit by hand.
-self.VERSION = '102a82a44544';
+self.VERSION = '30b1258215d9';
 self.FILES = [
   './',
   './css/style.css',
@@ -12,6 +12,7 @@ self.FILES = [
   './data/pack.js',
   './data/reactions.js',
   './data/shop.js',
+  './data/spoken.js',
   './data/topics.js',
   './data/topics/adventure.js',
   './data/topics/bible.js',
@@ -69,6 +70,7 @@ self.FILES = [
   './js/season.js',
   './js/settings.js',
   './js/shop.js',
+  './js/sound.js',
   './js/stats.js',
   './js/store.js',
   './js/stories.js',
