@@ -1,5 +1,5 @@
 // Written by tools/update-offline.ps1. Do not edit by hand.
-self.VERSION = '6e2f40a44bea';
+self.VERSION = 'ebdf673f75a6';
 self.FILES = [
   './',
   './css/style.css',
@@ -48,10 +48,12 @@ self.FILES = [
   './js/icons2.js',
   './js/icons3.js',
   './js/icons4.js',
+  './js/icons5.js',
   './js/level.js',
   './js/library.js',
   './js/line.js',
   './js/looks.js',
+  './js/looks2.js',
   './js/main.js',
   './js/mastery.js',
   './js/match.js',
