@@ -15,6 +15,7 @@ import { here, menuHere } from './place.js';
 import { lookOfPlace, BELT_PIECES } from './looks.js';
 import { lineId, chatId, mayShow, maySpeak, hushed, lastHeard, noteHeard } from './heard.js';
 import { VENUES } from '../data/venues.js';
+import { homeLine } from '../data/homes.js';
 
 const CAT = 0.72, STUFF = 0.82;  // cat and furniture size compared with the drawings
 const VIEW_W = 460;              // scene units across the screen
@@ -43,6 +44,8 @@ function bitmap(key, inner, [x, y, w, h]) {
   img.src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${pw}" height="${ph}" viewBox="${x} ${y} ${w} ${h}">${typeof inner === 'function' ? inner() : inner}</svg>`)}`;
   return b;
 }
+/** Customers visit their own nation more often. */
+const atHome = (type) => Boolean(homeLine(type.id, venue));
 const lookKey = (look) => `cat ${look.fur} ${look.outfit} `;
 const catPic = (look, view, step, eyes) => bitmap(
   `cat ${look.fur} ${look.outfit} ${view} ${step} ${eyes}`, () => bean({ ...look, view, step, eyes }), [-54, -96, 108, 106]);
@@ -269,9 +272,13 @@ export class Restaurant {
     return pick(this.seats.filter((s) => open(s) && !s.taken));
   }
 
+  /** Someone at home here takes one of the two best seats if it is free. */
+  bestSeat(type) { return atHome(type) && this.seats.slice(0, 2).find((s) => open(s) && !s.taken); }
+
   makeGuest(type, seat) {
     seat.taken = true;
-    const g = { kind: 'guest', type, look: lookOf(type), seat, x: DOOR.x, y: DOOR.y, seed: rand(0, 9), lines: [...bondWith(type.id).told].reverse().concat([type.line]), state: 'walking', wait: 0 };
+    const home = homeLine(type.id, venue);
+    const g = { kind: 'guest', type, look: lookOf(type), seat, x: DOOR.x, y: DOOR.y, seed: rand(0, 9), lines: [...(home ? [home] : []), ...[...bondWith(type.id).told].reverse(), type.line], state: 'walking', wait: 0 };
     this.guests.push(g);
     this.warm();
     return g;
@@ -292,7 +299,7 @@ export class Restaurant {
     const star = this.guestList.find((g) => g.id === state.newest), chats = this.possibleChats();
     const chat = (star && chats.find((c) => c.pair.includes(star.id) && !lastHeard(chatId(c)))) || chats[0];
     const pair = chat ? chat.pair.map((id) => this.guestList.find((g) => g.id === id)) : [];
-    const rest = this.guestList.filter((g) => !pair.includes(g) && g !== star).sort(() => Math.random() - 0.5);
+    const rest = this.guestList.filter((g) => !pair.includes(g) && g !== star).map((g) => [Math.random() ** (atHome(g) ? 3 : 1), g]).sort((a, b) => a[0] - b[0]).map(([, g]) => g);
     const order = [...pair, ...(star && !pair.includes(star) ? [star] : []), ...rest]; // whoever you invited last is always here
     while (order.length < n) { const again = pick(this.guestList.filter((g) => REGULARS.includes(g.id))); if (!again) break; order.push(again); }
     for (let i = 0; i < Math.min(n, order.length); i++) {
@@ -442,13 +449,13 @@ export class Restaurant {
       const free = this.freeSeat();
       if (free) {
         const fresh = this.fresh.guests.shift(), friend = !fresh && Math.random() < 0.5 && this.friendSeat();
-        const seat = friend ? friend.seat : free;
-        const here = new Set(this.guests.map((g) => g.type.id));
+                const here = new Set(this.guests.map((g) => g.type.id));
         const options = this.guestList.filter((g) => !here.has(g.id));
-        const type = friend ? friend.type : this.guestList.find((g) => g.id === fresh) || pick(options.length ? options : this.guestList.filter((g) => REGULARS.includes(g.id)));
+        const type = friend ? friend.type : this.guestList.find((g) => g.id === fresh) || pick(options.length ? options.flatMap((g) => (atHome(g) ? [g, g, g] : [g])) : this.guestList.filter((g) => REGULARS.includes(g.id)));
         if (type) { // otherwise everyone you know is already here
+          const seat = friend ? friend.seat : this.bestSeat(type) || free;
           const g = this.makeGuest(type, seat);
-          this.send(g, seat, () => { g.state = 'ready'; g.wait = 0.8; g.flip = seat.slot > 0; });
+          this.send(g, seat, () => { if (atHome(type)) this.floats.push({ x: g.x, y: g.y, t: 0, heart: true }); g.state = 'ready'; g.wait = 0.8; g.flip = seat.slot > 0; });
         }
         this.nextGuest = rand(2.5, 5);
       } else this.nextGuest = 1;

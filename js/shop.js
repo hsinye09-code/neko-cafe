@@ -8,6 +8,7 @@ import { state, owns, active, buy, toggle, lookOf, changeOutfit, setChoice, move
 import { GUESTS, CAFE, MAGIC } from '../data/shop.js';
 import { VENUES } from '../data/venues.js';
 import { here, has, dishesAt } from './place.js';
+import { homesOf, localsOf } from '../data/homes.js';
 import { shopfront } from './looks.js';
 import { levelAt } from './level.js';
 import { KEEPS, hasKeep, SHELF } from './stories.js';
@@ -38,6 +39,11 @@ let tab = 'dishes';
 export const openTab = (id) => { tab = id; };
 
 /** The shop, as a panel that sits over the café and above the navigation bar. */
+/** Who feels at home where, by the short name in brackets if there is one. */
+const short = (item) => item.en.match(/\((.+)\)/)?.[1] || item.en;
+const locals = (place) => { const who = localsOf(place).map((id) => short(GUESTS.find((g) => g.id === id))); return who.length > 0 && h('small', { class: 'at-home' }, `At home here: ${who.join(', ')}`); };
+const homes = (guest) => { const where = homesOf(guest).map((id) => short(VENUES.find((v) => v.id === id))); return where.length > 0 && h('small', { class: 'at-home' }, `At home in ${where.join(' and ')}`); };
+
 export function shopPanel({ onClose }) {
   const panel = h('section', { class: 'shop', 'aria-label': 'Shop', onkeydown: (e) => { if (e.key === 'Escape') onClose(); } });
   const note = h('p', { class: 'shop-note', role: 'status' });
@@ -60,7 +66,7 @@ export function shopPanel({ onClose }) {
         : go(coin(), () => { if (buy(item)) onClose(); else say(`You need ${short} more points. Finish a lesson to earn them.`); }, { 'aria-disabled': String(short > 0), 'aria-label': `Open ${item.en} for ${item.price} points` });
     const saving = !mine && !locked && short > 0 && h('button', { class: 'outfit wish', type: 'button', 'aria-pressed': String(state.goal === item.id), onclick: () => { setChoice('goal', item.id); say(`Saving up for: ${item.en}`); draw(item.id, '.wish'); } }, state.goal === item.id ? 'Saving for this' : 'Save up for this');
     return h('li', { class: mine ? 'have' : 'want', 'data-id': item.id }, art(shopfront(item)),
-      h('div', { class: 'item-name' }, japanese(item.jp, { tappable: false, cls: 'show-rt' }), h('span', {}, item.en), h('small', {}, item.about), saving), action);
+      h('div', { class: 'item-name' }, japanese(item.jp, { tappable: false, cls: 'show-rt' }), h('span', {}, item.en), h('small', {}, item.about), locals(item.id), saving), action);
   };
 
   const card = (item, group) => {
@@ -92,7 +98,7 @@ export function shopPanel({ onClose }) {
       state.goal === item.id ? 'Saving for this' : 'Save up for this');
     const outfit = item.looks && h('button', { class: 'outfit', type: 'button', 'aria-label': `Change outfit for ${item.en}`, onclick: () => { changeOutfit(item); draw(item.id, '.outfit'); } },
       `Swap outfit (${item.looks.indexOf(lookOf(item)) + 1} of ${item.looks.length})`);
-    return h('li', { class: have ? (on ? 'have' : 'have off') : 'want', 'data-id': item.id }, art(thumb(item)), h('div', { class: 'item-name' }, name, h('span', {}, item.en), outfit, saving), action);
+    return h('li', { class: have ? (on ? 'have' : 'have off') : 'want', 'data-id': item.id }, art(thumb(item)), h('div', { class: 'item-name' }, name, h('span', {}, item.en), group.id === 'guests' && homes(item.id), outfit, saving), action);
   };
 
   const draw = (focusId, part = '.price, .switch') => {

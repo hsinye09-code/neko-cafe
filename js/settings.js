@@ -46,7 +46,8 @@ function savingCard() {
     box.replaceChildren(...[title, h('p', {}, 'Set this up once and your progress is copied to your private GitHub storage after you study. It comes back by itself on a new phone.'),
       h('ol', {}, h('li', {}, h('a', { href: KEY_PAGE(), target: '_blank', rel: 'noopener noreferrer' }, 'Open GitHub’s key page'), '. Most of it is filled in.'),
         h('li', {}, 'Under Repository access, choose “Only select repositories” and pick ', h('b', {}, REPO), '.'), h('li', {}, 'Tap Generate token, then copy it.'), h('li', {}, 'Paste it below.')),
-      input, go, problem, h('p', { class: 'note' }, 'The key stays on this phone. Set up this way, it can open only that one storage space. Do not share it.')].filter(Boolean));
+      input, go, problem, h('p', { class: 'note' }, 'The key stays on this phone. Set up this way, it can open only that one storage space. Do not share it.'),
+      h('p', { class: 'note' }, `This part is only for ${sync.owner}, who made this café. Visitors do not need it: your progress stays on your own device, where nobody else can see it.`)].filter(Boolean));
   };
   draw();
   const stop = watchSync(() => { if (box.isConnected) draw(); else stop(); });
