@@ -1,0 +1,85 @@
+// Topic: fantasy adventure, with the kind of words you meet in adventure games.
+export const LESSON = [
+  {
+    type: 'picture',
+    word: '[盾(たて)|shield]',
+    meaning: 'shield',
+    text: '[竜(りゅう)|dragon]の[炎(ほのお)|flames]を、*[盾(たて)|shield]で[防(ふせ)いだ|blocked]。',
+    english: "I blocked the dragon's flames with a shield.",
+    choices: [
+      { icon: 'shield', label: '[盾(たて)]', note: 'shield', right: true },
+      { icon: 'sword', label: '[剣(けん)]', note: 'sword' },
+      { icon: 'chest', label: '[宝箱(たからばこ)]', note: 'treasure chest' },
+      { icon: 'bow', label: '[弓(ゆみ)]', note: 'bow' },
+    ],
+  },
+  {
+    type: 'meaning',
+    word: '[油断(ゆだん)|carelessness]',
+    meaning: 'letting your guard down',
+    picture: 'sword',
+    text: '[弱(よわ)そうな|weak-looking][敵(てき)|enemy]でも、*[油断(ゆだん)|carelessness]してはいけない。',
+    english: "Even if the enemy looks weak, you mustn't let your guard down.",
+    choices: [{ en: 'run away' }, { en: 'call for help' }, { en: 'let your guard down', right: true }, { en: 'show mercy' }],
+  },
+  {
+    type: 'reading',
+    word: '[遺跡(いせき)|ruins]',
+    meaning: 'ruins, ancient remains',
+    picture: 'map',
+    text: '[森(もり)|forest]の[奥(おく)|deep inside]で、[古(ふる)い|old]*[遺跡(いせき)|ruins]を[見(み)つけた|found]。',
+    english: 'Deep in the forest, I found some old ruins.',
+    choices: [{ jp: 'ゆいせき' }, { jp: 'きせき' }, { jp: 'いぜき' }, { jp: 'いせき', right: true }],
+  },
+  {
+    type: 'typing',
+    word: '[仲間(なかま)|companions]',
+    meaning: 'companions, party members',
+    picture: 'shield',
+    text: '[一人(ひとり)|alone]では[勝(か)てなかった|could not win]が、*[仲間(なかま)|companions]のおかげで[助(たす)かった|was saved]。',
+    english: "I couldn't have won alone, but my companions saved me.",
+    answer: 'なかま',
+  },
+  {
+    type: 'gap',
+    key: '[解(と)く]', short: 'to undo, solve',
+    word: '[解(と)いて|undo]',
+    meaning: 'to undo or solve (解く)',
+    picture: 'chest',
+    text: 'まず[封印(ふういん)|magic seal]を*[解(と)いて|undo]から、[宝箱(たからばこ)|treasure chest]を[開(あ)けよう|let us open]。',
+    english: "Let's break the seal first, then open the treasure chest.",
+    choices: [
+      { jp: '[飲(の)んで]', note: 'drink' }, { jp: '[植(う)えて]', note: 'plant' },
+      { jp: '[解(と)いて]', note: 'undo, solve', right: true }, { jp: '[着(き)て]', note: 'wear' },
+    ],
+  },
+  {
+    type: 'story',
+    art: 'adventure',
+    title: '[最後(さいご)|last]の[宝箱(たからばこ)|treasure chest]',
+    paragraphs: [
+      '[冒険者(ぼうけんしゃ)|adventurer]のルカは、[古(ふる)い|old][遺跡(いせき)|ruins]の[一番(いちばん)|most][奥(おく)|deep inside]で[宝箱(たからばこ)|treasure chest]を[見(み)つけた|found]。[三日間(みっかかん)|for three days]、この[瞬間(しゅんかん)|moment]のために[歩(ある)き続(つづ)けて|keep walking]きたのだ。',
+      'しかし、[宝箱(たからばこ)|treasure chest]の[前(まえ)|in front]には[小(ちい)さな|small][竜(りゅう)|dragon]が[座(すわ)っていた|was sitting]。[竜(りゅう)|dragon]は[怒(おこ)っている|angry]のではなく、[震(ふる)えていた|was trembling]。',
+      '「もしかして、[寒(さむ)い|cold]の？」ルカは[剣(けん)|sword]を[置(お)いて|put down]、[自分(じぶん)|own]の[マント|cloak]を[竜(りゅう)|dragon]にかけてやった。',
+      '[竜(りゅう)|dragon]は[驚(おどろ)いた|surprised][顔(かお)|face]をして、それから[宝箱(たからばこ)|treasure chest]の[ふた|lid]を[鼻(はな)|nose]で[押(お)し開(あ)けた|pushed open]。[中(なか)|inside]に[入(はい)っていた|was in]のは、[金(きん)|gold]ではなく、[竜(りゅう)|dragon]の[卵(たまご)|egg]だった。',
+      '「[守(まも)っていた|were protecting]んだね。」ルカは[ふた|lid]を[静(しず)かに|quietly][閉(し)める|close]と、[何(なに)も|nothing]*[取(と)らずに|(see question 3)][遺跡(いせき)|ruins]を[出(で)た|left]。',
+    ],
+    questions: [
+      {
+        prompt: 'ルカは、[竜(りゅう)|dragon]に[何(なに)|what]をしてあげましたか。',
+        choices: [{ jp: '[剣(けん)]をあげた' }, { jp: '[食(た)べ物(もの)]を[分(わ)けた]' }, { jp: '[マント]をかけた', right: true }, { jp: '[外(そと)]へ[連(つ)れて][行(い)った]' }],
+        english: 'Luka put their own cloak over the dragon.',
+      },
+      {
+        prompt: '[宝箱(たからばこ)|treasure chest]の[中(なか)|inside]には、[何(なに)|what]がありましたか。',
+        choices: [{ jp: '[竜(りゅう)]の[卵(たまご)]', right: true }, { jp: 'たくさんの[金(きん)]' }, { jp: '[古(ふる)い][剣(けん)]' }, { jp: '[何(なに)も]なかった' }],
+        english: "The chest held a dragon's egg.",
+      },
+      {
+        prompt: '「[何(なに)も|nothing][取(と)らずに]」は、どんな[意味(いみ)|meaning]ですか。',
+        choices: [{ en: 'in order to take something' }, { en: 'after taking everything' }, { en: 'because something was taken' }, { en: 'without taking anything', right: true }],
+        english: '〜ずに means "without doing". It is a slightly more formal 〜ないで.',
+      },
+    ],
+  },
+];

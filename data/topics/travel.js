@@ -1,0 +1,85 @@
+// Topic: travel in Japan.
+export const LESSON = [
+  {
+    type: 'picture',
+    word: '[駅弁(えきべん)|station bento]',
+    meaning: 'boxed meal sold at stations',
+    text: '[新幹線(しんかんせん)|bullet train]に[乗(の)る|get on][前(まえ)|before]に、[ホーム|platform]で*[駅弁(えきべん)|station bento]を[買(か)った|bought]。',
+    english: 'Before getting on the bullet train, I bought a station bento on the platform.',
+    choices: [
+      { icon: 'ticket', label: '[切符(きっぷ)]', note: 'ticket' },
+      { icon: 'suitcase', label: '[荷物(にもつ)]', note: 'luggage' },
+      { icon: 'bento', label: '[駅弁(えきべん)]', note: 'station bento', right: true },
+      { icon: 'map', label: '[地図(ちず)]', note: 'map' },
+    ],
+  },
+  {
+    type: 'meaning',
+    word: '[遠回(とおまわ)り|detour]',
+    meaning: 'taking a longer way round',
+    picture: 'map',
+    text: '[時間(じかん)|time]があったので、[海(うみ)|sea]が[見(み)える|can be seen][道(みち)|road]を[通(とお)って|going along]、[少(すこ)し|a little]*[遠回(とおまわ)り|detour]をした。',
+    english: 'I had time, so I took a slightly longer way along a road with a view of the sea.',
+    choices: [{ en: 'hurrying to be on time' }, { en: 'taking a longer way round', right: true }, { en: 'sitting down for a rest' }, { en: 'losing your way' }],
+  },
+  {
+    type: 'reading',
+    word: '[景色(けしき)|scenery]',
+    meaning: 'scenery, view',
+    picture: 'train',
+    text: '[窓(まど)|window]の[外(そと)|outside]の*[景色(けしき)|scenery]が、だんだん[雪国(ゆきぐに)|snow country]らしくなってきた。',
+    english: 'The view outside the window gradually began to look like snow country.',
+    choices: [{ jp: 'けいろ' }, { jp: 'けしき', right: true }, { jp: 'きしょく' }, { jp: 'けいしき' }],
+  },
+  {
+    type: 'typing',
+    word: '[両替(りょうがえ)|currency exchange]',
+    meaning: 'changing money',
+    picture: 'suitcase',
+    text: '[空港(くうこう)|airport]で、お[金(かね)|money]を[円(えん)|yen]に*[両替(りょうがえ)|currency exchange]した。',
+    english: 'I changed my money into yen at the airport.',
+    answer: 'りょうがえ',
+  },
+  {
+    type: 'gap',
+    short: 'changing trains',
+    word: '[乗(の)り換(か)え|change trains]',
+    meaning: 'changing trains',
+    picture: 'train',
+    text: '[次(つぎ)|next]の[駅(えき)|station]で*[乗(の)り換(か)え|change trains]ないと、[反対(はんたい)|opposite]の[方向(ほうこう)|direction]に[行(い)って|go]しまう。',
+    english: "If you don't change trains at the next station, you'll end up going the opposite way.",
+    choices: [
+      { jp: '[数(かぞ)え]', note: 'count' }, { jp: '[乗(の)り換(か)え]', note: 'change trains', right: true },
+      { jp: '[間違(まちが)え]', note: 'make a mistake' }, { jp: '[片(かた)づけ]', note: 'tidy up' },
+    ],
+  },
+  {
+    type: 'story',
+    art: 'travel',
+    title: '[終点(しゅうてん)|last stop]の[駅(えき)|station]',
+    paragraphs: [
+      '[旅行(りょこう)|trip]の[最後(さいご)|last]の[日(ひ)|day]、[私(わたし)|I]は[電車(でんしゃ)|train]の[中(なか)|inside]で[眠(ねむ)って|fall asleep]しまった。[目(め)が覚(さ)める|wake up]と、そこは[終点(しゅうてん)|last stop]の[小(ちい)さな|small][駅(えき)|station]だった。',
+      '[駅(えき)|station]には[誰(だれ)も|nobody]いなかった。[次(つぎ)|next]の[電車(でんしゃ)|train]は[一時間後(いちじかんご)|an hour later]だ。[困(こま)っている|being stuck]と、[ベンチ|bench]の[下(した)|under]から[灰色(はいいろ)|grey]の[猫(ねこ)|cat]が[出(で)てきた|came out]。',
+      '[猫(ねこ)|cat]は[私(わたし)|I]の[顔(かお)|face]を[見(み)て|look at]、ゆっくり[歩(ある)き出(だ)した|started walking]。まるで「ついて[来(き)て|come]」と[言(い)っている|saying]ようだった。',
+      '[細(ほそ)い|narrow][道(みち)|path]を[抜(ぬ)ける|come out of]と、[急(きゅう)に|suddenly][目(め)の前(まえ)|before my eyes]に[海(うみ)|sea]が[広(ひろ)がった|spread out]。[夕日(ゆうひ)|setting sun]で、[水(みず)|water]も[空(そら)|sky]もオレンジ[色(いろ)|colour]に[染(そ)まっていた|were dyed]。',
+      '「*[乗(の)り過(す)ごして|(see question 3)]、よかった。」そう[思(おも)った|thought]のは、[生(う)まれて初(はじ)めて|the first time in my life]だった。',
+    ],
+    questions: [
+      {
+        prompt: 'どうして[終点(しゅうてん)|last stop]まで[行(い)って|go]しまいましたか。',
+        choices: [{ jp: '[寝(ね)て]しまったから', right: true }, { jp: '[電車(でんしゃ)]を[間違(まちが)えた]から' }, { jp: '[海(うみ)]が[見(み)たかった]から' }, { jp: '[猫(ねこ)]を[追(お)いかけた]から' }],
+        english: 'The traveller fell asleep on the train.',
+      },
+      {
+        prompt: '[猫(ねこ)|cat]は[何(なに)|what]をしましたか。',
+        choices: [{ jp: '[電車(でんしゃ)]に[乗(の)って][来(き)た]' }, { jp: '[道(みち)]の[途中(とちゅう)]で[消(き)えた]' }, { jp: 'お[弁当(べんとう)]を[食(た)べた]' }, { jp: '[海(うみ)]が[見(み)える][所(ところ)]まで[案内(あんない)した]', right: true }],
+        english: 'The cat led the traveller to a place with a view of the sea.',
+      },
+      {
+        prompt: '「[乗(の)り過(す)ごす]」は、どんな[意味(いみ)|meaning]ですか。',
+        choices: [{ en: 'to get on too early' }, { en: 'to miss your stop', right: true }, { en: 'to change trains' }, { en: 'to enjoy the ride' }],
+        english: '乗り過ごす: to stay on past the station where you meant to get off.',
+      },
+    ],
+  },
+];

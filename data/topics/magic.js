@@ -1,0 +1,85 @@
+// Topic: everyday magic, quiet witches and small wonders.
+export const LESSON = [
+  {
+    type: 'picture',
+    word: '[杖(つえ)|wand, staff]',
+    meaning: 'wand, staff',
+    text: '[魔女(まじょ)|witch]が*[杖(つえ)|wand, staff]を[振(ふ)る|wave]と、[雨(あめ)|rain]が[止(や)んだ|stopped]。',
+    english: 'When the witch waved her wand, the rain stopped.',
+    choices: [
+      { icon: 'broom', label: '[ほうき]', note: 'broom' },
+      { icon: 'potion', label: '[薬(くすり)]', note: 'potion, medicine' },
+      { icon: 'hat', label: '[帽子(ぼうし)]', note: 'hat' },
+      { icon: 'wand', label: '[杖(つえ)]', note: 'wand, staff', right: true },
+    ],
+  },
+  {
+    type: 'meaning',
+    word: '[無口(むくち)|quiet]',
+    meaning: 'quiet, not talkative',
+    picture: 'hat',
+    text: '[彼女(かのじょ)|she]は*[無口(むくち)|quiet]だが、[心(こころ)|heart]の[優(やさ)しい|kind][魔女(まじょ)|witch]だ。',
+    english: "She doesn't say much, but she is a kind-hearted witch.",
+    choices: [{ en: 'not talkative', right: true }, { en: 'quick to get angry' }, { en: 'forgetful' }, { en: 'always hungry' }],
+  },
+  {
+    type: 'reading',
+    word: '[呪文(じゅもん)|magic spell]',
+    meaning: 'magic spell, incantation',
+    picture: 'wand',
+    text: '[長(なが)い|long]*[呪文(じゅもん)|magic spell]を、[一度(いちど)|once]も[間違(まちが)えずに|without a mistake][唱(とな)えた|recited]。',
+    english: 'I recited the long spell without a single mistake.',
+    choices: [{ jp: 'しゅもん' }, { jp: 'じゅぶん' }, { jp: 'じゅもん', right: true }, { jp: 'じゅうもん' }],
+  },
+  {
+    type: 'typing',
+    word: '[不思議(ふしぎ)|mysterious]',
+    meaning: 'mysterious, strange',
+    picture: 'potion',
+    text: '[祖母(そぼ)|my grandmother]の[庭(にわ)|garden]には、[夜(よる)|night]だけ[咲(さ)く|bloom]*[不思議(ふしぎ)|mysterious]な[花(はな)|flower]がある。',
+    english: "In my grandmother's garden there is a mysterious flower that blooms only at night.",
+    answer: 'ふしぎ',
+  },
+  {
+    type: 'gap',
+    key: '[混(ま)ぜる]', short: 'to mix',
+    word: '[混(ま)ぜて|mix]',
+    meaning: 'to mix (混ぜる)',
+    picture: 'potion',
+    text: 'この[薬(くすり)|potion]は[苦(にが)い|bitter]ので、[蜂蜜(はちみつ)|honey]を*[混(ま)ぜて|mix][飲(の)んだ|drank]。',
+    english: 'This potion is bitter, so I mixed in some honey and drank it.',
+    choices: [
+      { jp: '[破(やぶ)って]', note: 'tear' }, { jp: '[混(ま)ぜて]', note: 'mix', right: true },
+      { jp: '[着(き)て]', note: 'wear' }, { jp: '[貸(か)して]', note: 'lend' },
+    ],
+  },
+  {
+    type: 'story',
+    art: 'magic',
+    title: '[雨(あめ)|rain]の[日(ひ)|day]の[小(ちい)さな|small][魔法(まほう)|magic]',
+    paragraphs: [
+      'ミアは、[人(ひと)|people]と[話(はな)す|talk]のが[苦手(にがて)|not good at]な[魔女(まじょ)|witch]だ。[町(まち)|town]の[人(ひと)|people]が[挨拶(あいさつ)|greeting]しても、いつも[小(ちい)さく|slightly]*[うなずく|(see question 3)]だけだった。',
+      'ある[雨(あめ)|rain]の[日(ひ)|day]、[店(みせ)|shop]の[前(まえ)|in front]で[男(おとこ)の子(こ)|boy]が[泣(な)いていた|was crying]。[大切(たいせつ)な|precious][傘(かさ)|umbrella]が、[風(かぜ)|wind]で[壊(こわ)れて|break]しまったのだ。',
+      'ミアは[何(なに)か|something][言(い)おう|try to say]としたが、[声(こえ)|voice]が[出(で)なかった|did not come out]。[代(か)わりに|instead]、[そっと|gently][杖(つえ)|wand]を[振(ふ)った|waved]。',
+      'すると、[傘(かさ)|umbrella]はゆっくり[元(もと)|original]の[形(かたち)|shape]に[戻(もど)り|return]、[内側(うちがわ)|inside]に[小(ちい)さな|small][星空(ほしぞら)|starry sky]が[現(あらわ)れた|appeared]。[男(おとこ)の子(こ)|boy]は[泣(な)く|cry]のを[忘(わす)れて|forget]、[傘(かさ)|umbrella]を[見上(みあ)げた|looked up at]。',
+      '「ありがとう！」ミアは[赤(あか)く|red]なって、やっと[一言(ひとこと)|a word]だけ[言(い)った|said]。「……どういたしまして。」',
+    ],
+    questions: [
+      {
+        prompt: '[男(おとこ)の子(こ)|boy]は、どうして[泣(な)いていました|was crying]か。',
+        choices: [{ jp: '[道(みち)]に[迷(まよ)った]から' }, { jp: '[傘(かさ)]が[壊(こわ)れた]から', right: true }, { jp: 'お[金(かね)]をなくしたから' }, { jp: 'ミアが[怖(こわ)かった]から' }],
+        english: 'The wind had broken his precious umbrella.',
+      },
+      {
+        prompt: 'ミアの[魔法(まほう)|magic]で、[傘(かさ)|umbrella]はどうなりましたか。',
+        choices: [{ jp: '[直(なお)って]、[星空(ほしぞら)]が[見(み)えた]', right: true }, { jp: '[帽子(ぼうし)]に[変(か)わった]' }, { jp: '[空(そら)]へ[飛(と)んで][行(い)った]' }, { jp: '[小(ちい)さく]なって[消(き)えた]' }],
+        english: 'It was mended, and a small starry sky appeared inside it.',
+      },
+      {
+        prompt: '「[うなずく]」は、どんな[意味(いみ)|meaning]ですか。',
+        choices: [{ en: 'to wave' }, { en: 'to run away' }, { en: 'to nod', right: true }, { en: 'to laugh' }],
+        english: 'うなずく: to nod your head.',
+      },
+    ],
+  },
+];
