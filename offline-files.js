@@ -1,11 +1,12 @@
 // Written by tools/update-offline.ps1. Do not edit by hand.
-self.VERSION = 'ebdf673f75a6';
+self.VERSION = '102a82a44544';
 self.FILES = [
   './',
   './css/style.css',
   './data/bonds.js',
   './data/chats.js',
   './data/guests2.js',
+  './data/homes.js',
   './data/keepsakes.js',
   './data/meanings.js',
   './data/pack.js',
