@@ -1,5 +1,5 @@
 // Written by tools/update-offline.ps1. Do not edit by hand.
-self.VERSION = '30b1258215d9';
+self.VERSION = '6fd49c312675';
 self.FILES = [
   './',
   './css/style.css',
