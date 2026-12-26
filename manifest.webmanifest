@@ -1,0 +1,17 @@
+{
+  "name": "ねこカフェ",
+  "short_name": "ねこカフェ",
+  "description": "Learn Japanese in your own cat café",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6FAF7",
+  "theme_color": "#BFD9CB",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
