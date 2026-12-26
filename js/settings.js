@@ -3,11 +3,13 @@ import { h } from './dom.js';
 import { show } from './frame.js';
 import { tabBar } from './nav.js';
 import { state, setChoice, clearFlags, unhushAll, hush } from './store.js';
+import { play } from './sound.js';
 import { sync, watchSync, connect, disconnect, saveNow, settle, KEY_PAGE, REPO } from './sync.js';
 import { CHATS } from '../data/chats.js';
 import { chatId } from './heard.js';
 import { choices } from './study.js';
 import { status, onOffline, useUpdate } from './offline.js';
+import { voices, onVoices, speakButton, SPEEDS } from './voice.js';
 import { CREDIT } from '../data/topics/bible.js';
 
 const button = (text, onclick, cls = 'second') => h('button', { class: cls, type: 'button', onclick }, text);
@@ -70,6 +72,32 @@ function chatsCard() {
   return box;
 }
 
+const voiceName = (v) => v.name.replace(/\s*[((]?(Japanese|日本語)[^))]*[))]*/i, '').trim() || v.name;
+/** Which of the phone's own voices reads aloud, and how fast. */
+function voiceCard() {
+  const box = h('section', { class: 'card' });
+  const draw = () => {
+    const all = voices(), used = all.find((v) => v.voiceURI === state.voice) || all[0];
+    box.replaceChildren(...(all.length === 0 ? [h('h2', {}, 'Reading aloud'), h('p', {}, 'This device has no Japanese voice for the app to use, so the speaker buttons are hidden.')] : [h('h2', {}, 'Reading aloud'),
+      choices('chips', 'Speed', [['natural', 'Natural speed'], ['slow', 'Slower']], state.speed in SPEEDS ? state.speed : 'natural', (id) => { setChoice('speed', id); draw(); }),
+      all.length > 1 ? h('div', {}, h('p', {}, 'Voice, the most natural first:'), choices('chips voices', 'Voice', all.map((v) => [v.voiceURI, voiceName(v)]), used.voiceURI, (id) => { setChoice('voice', id); draw(); })) : h('p', {}, `Voice: ${voiceName(used)}`),
+      h('div', { class: 'listen' }, speakButton('今日(きょう)は雨(あめ)なので、橋(はし)の近(ちか)くの店(みせ)で飴(あめ)を買(か)いました。', { label: 'Try this voice' })),
+      h('p', { class: 'note' }, 'iPhones can download better voices under Settings, Accessibility, Read & Speak (Spoken Content on older versions), Voices, Japanese. Not every downloaded voice is offered to web apps. If a new one shows up here, choose it.')]));
+  };
+  draw();
+  const stop = onVoices(() => { if (box.isConnected) draw(); else stop(); });
+  return box;
+}
+
+function soundCard() {
+  const box = h('section', { class: 'card' });
+  const draw = () => box.replaceChildren(h('h2', {}, 'Sounds'),
+    choices('chips', 'Sounds for right and wrong answers', [['on', 'On'], ['off', 'Off']], state.sound ? 'on' : 'off', (id) => { setChoice('sound', id === 'on'); play('right'); draw(); }),
+    h('p', {}, state.sound ? 'A chime when you are right, a soft note when you are not. They should stay quiet when your phone is on silent.' : 'Lessons are quiet. Reading aloud still works.'));
+  draw();
+  return box;
+}
+
 function offlineCard() {
   const box = h('section', { class: 'card' });
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -95,7 +123,7 @@ function flagCard() {
 export function settingsPage({ onBack }) {
   show(h('div', { class: 'page settings' },
     h('header', {}, h('h1', {}, 'Settings'), button('Back', onBack, 'back')),
-    savingCard(), chatsCard(), offlineCard(), flagCard(),
+    savingCard(), soundCard(), voiceCard(), chatsCard(), offlineCard(), flagCard(),
     h('section', { class: 'card' }, h('h2', {}, 'About'),
       h('p', {}, 'A personal study app. It has no adverts and no tracking. It only talks to its own address and, if you turn on automatic saving, to GitHub.'),
       h('p', {}, 'Drawings, stories and café lines were made for this app. The Genshin Impact cats are fan art. The app is not connected with HoYoverse.'),

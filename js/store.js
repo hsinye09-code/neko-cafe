@@ -2,7 +2,7 @@
 // Opening the app with ?play=name gives a playtester their own save, so practice runs never touch your real progress.
 export const PLAYER = new URLSearchParams(globalThis.location?.search).get('play')?.replace(/[^a-z0-9-]/g, '').slice(0, 20);
 export const KEY = PLAYER ? `neko-play-${PLAYER}` : 'neko-cafe-1';
-const START = { points: 60, owned: ['matcha', 'dango', 'ginger', 'grey'], off: [], looks: {}, pace: {}, played: {}, words: {}, days: {}, read: {}, mode: 'full', show: 'both', goal: '', newest: '', partner: '', bond: {}, today: { day: '', did: {} }, left: {}, flags: [], venue: 'cafe', loved: [], hushed: [], chatty: 'some' };
+const START = { points: 60, owned: ['matcha', 'dango', 'ginger', 'grey'], off: [], looks: {}, pace: {}, played: {}, words: {}, days: {}, read: {}, mode: 'full', show: 'both', goal: '', newest: '', partner: '', bond: {}, today: { day: '', did: {} }, left: {}, flags: [], venue: 'cafe', loved: [], hushed: [], chatty: 'some', voice: '', speed: 'natural', sound: true };
 
 // words: { word: [meaning level, reading level, day meaning last rose, day reading last rose] }, levels 0 to 3
 // bond: { customer: dishes served while studying }
@@ -28,6 +28,7 @@ export function readSave(text) {
         today: raw.today && isDay(raw.today.day) ? { day: raw.today.day, did: entries(raw.today.did, num) } : { day: '', did: {} },
         left: entries(raw.left, num), flags: Array.isArray(raw.flags) ? strings(raw.flags).slice(-100) : [],
         chatty: ['often', 'some', 'rare', 'never'].includes(raw.chatty) ? raw.chatty : 'some',
+        voice: typeof raw.voice === 'string' ? raw.voice.slice(0, 200) : '', speed: raw.speed === 'slow' ? 'slow' : 'natural', sound: raw.sound !== false,
         venue: typeof raw.venue === 'string' ? raw.venue : 'cafe', loved: Array.isArray(raw.loved) ? strings(raw.loved).slice(-3000) : [], hushed: Array.isArray(raw.hushed) ? strings(raw.hushed).slice(-3000) : [],
       };
     }

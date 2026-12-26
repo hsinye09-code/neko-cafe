@@ -4,6 +4,7 @@ import { h, art } from './dom.js';
 import { japanese, hideTip } from './text.js';
 import { face } from './bean.js';
 import { icon } from './icons.js';
+import { speakHere } from './voice.js';
 import { lookOf, state, love, hush } from './store.js';
 
 const LINGER = 15000, UNDO = 6000;
@@ -48,7 +49,7 @@ export function chatCard(page) {
     if (!card) return; // closed part-way through
     const line = chat.lines[at], who = cats[line.who];
     lines.append(h('div', { class: `chat-line from-${line.who}` }, art(who.icon ? icon(who.icon) : face(lookOf(who))),
-      h('div', {}, japanese(line.text, { cls: 'show-rt' }), h('p', { class: 'english' }, line.english))));
+      h('div', {}, japanese(line.text, { cls: 'show-rt' }), speakHere(line.text), h('p', { class: 'english' }, line.english))));
     if (at === chat.lines.length - 1) { card.finished = true; linger(); } else clearTimeout(timer);
   };
 }

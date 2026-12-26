@@ -2,19 +2,18 @@
 import { h, art } from './dom.js';
 import { japanese, plain, kana } from './text.js';
 import { icon } from './icons.js';
-import { face } from './bean.js';
 import { show, lessonHeader } from './frame.js';
 import { hasKanji, pick, score } from './mastery.js';
 import { shuffled } from './plan.js';
 import { keepCompany, MATCH_POINTS } from './company.js';
-import { trayStrip } from './tray.js';
+import { trayStrip, catSays } from './tray.js';
+import { play as playSound } from './sound.js';
 
 
 /** A customer's order or new friendship line, shown over the heading without stopping the game. */
 function news(strip, reply) {
   document.querySelector('.news')?.remove();
-  const card = h('div', { class: `news${reply.told ? ' told' : ''}`, role: 'status' }, art(face(reply.look)),
-    h('div', {}, reply.told && h('b', {}, '♥ You are closer friends now'), japanese(reply.jp, { tappable: false, cls: 'show-rt' }), reply.told && h('small', {}, reply.en)), art(icon(reply.served.icon)));
+  const card = h('div', { class: 'news', role: 'status' }, catSays(reply, { tappable: false }));
   card.addEventListener('click', () => card.remove());
   strip.append(card);
   setTimeout(() => card.remove(), reply.told ? 5000 : 2200);
@@ -60,20 +59,21 @@ export function matchGame(topic, kind, pictures, { easy, onClose, onDone }) {
         strip.react(reply);
         if (reply.served && left > 1) news(strip.el, reply);
         const reads = kana(asked.jp);
-        status.replaceChildren(h('b', { lang: 'ja' }, plain(asked.jp)), ` ${reads === plain(asked.jp) ? '' : `(${reads}) `}${asked.en}`);
+        status.className = 'match-status right'; status.replaceChildren('✓ ', h('b', { lang: 'ja' }, plain(asked.jp)), ` ${reads === plain(asked.jp) ? '' : `(${reads}) `}${asked.en}`);
         left -= 1;
         if (!left) {
           board.classList.add('cleared');
           // Leave the finished board up long enough to read the last pair.
-          board.after(h('p', { class: 'board-cheer' }, art(face({ ...reply.look, eyes: 'happy' })), h('span', {}, reply.told && h('small', {}, '♥ You are closer friends now'), japanese(reply.jp, { tappable: false, cls: 'show-rt' }), reply.told && h('small', {}, reply.en))));
+          board.after(h('div', { class: 'board-cheer' }, catSays({ ...reply, look: { ...reply.look, eyes: 'happy' } }, { tappable: false })));
           setTimeout(() => { if (board.isConnected) { if (at + 1 < rounds.length) play(at + 1); else onDone(results, company); } }, reply.told ? 3600 : 2200);
         }
       } else {
         missed.add(asked);
+        playSound('wrong');
         let_go();
         pair.forEach((b) => { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); });
         setTimeout(() => pair.forEach((b) => b.classList.remove('nope')), 500);
-        status.textContent = 'Not a pair. Try again.';
+        status.className = 'match-status wrong'; status.textContent = '✗ Not a pair. Try again.';
       }
     };
     const status = h('p', { class: 'match-status', role: 'status' });

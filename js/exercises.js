@@ -3,12 +3,12 @@ import { h, art } from './dom.js';
 import { japanese, kana, plain, hideTip } from './text.js';
 import { toHiragana } from './romaji.js';
 import { icon } from './icons.js';
-import { face } from './bean.js';
+import { catSays } from './tray.js';
 import { state, noteRead, flag } from './store.js';
 import { shuffled, SKILL } from './plan.js';
 import { CREDIT } from '../data/topics/bible.js';
 import { storyArt } from './story-art.js';
-import { speakButton } from './voice.js';
+import { speakButton, speakHere, sentences } from './voice.js';
 
 const PROMPT = {
   picture: 'Which picture shows the highlighted word?', meaning: 'What does the highlighted word mean here?',
@@ -19,21 +19,23 @@ function report(what) {
   const b = h('button', { class: 'quiet report', type: 'button', onclick: () => { flag(what); b.replaceWith(h('p', { class: 'reported', role: 'status' }, 'Noted. You will find it under Progress, Settings.')); } }, 'Something wrong here?');
   return b;
 }
+/** A paragraph with a speaker at its end. Returns it with its sentences, so a whole story can be read in order. */
+function aloud(src) {
+  const parts = sentences(src).map((s) => [s, japanese(s, { cls: 'said' })]);
+  return { parts, p: h('p', {}, parts.map(([, el]) => el), speakHere(parts, 'Read this part aloud')) };
+}
 /** Answer panel shown under the choices. */
 function feedback({ about, right, word, meaning, english, hinted, speak, onNext, last, reply, chance }) {
   const next = h('button', { class: 'primary', type: 'button', onclick: onNext }, last ? 'Finish' : 'Continue');
-  const panel = h('section', { class: `feedback ${right ? 'right' : 'wrong'}${reply.served ? ' served' : ''}${reply.told ? ' told' : ''}`, 'aria-live': 'polite' },
-    h('div', { class: 'feedback-row' },
-      h('div', { class: 'guest' }, art(face(reply.look)), reply.served && art(icon(reply.served.icon))),
-      h('div', {},
-        reply.told && h('p', { class: 'served-note' }, '♥ You are closer friends now'),
-        h('p', { class: 'verdict' }, japanese(reply.jp, { cls: 'show-rt' }), h('span', { class: 'visually-hidden' }, right ? 'Right.' : 'Not quite.')),
-        reply.told ? h('p', { class: 'english' }, reply.en) : reply.served && h('p', { class: 'served-note' }, 'Order served! +5'),
-        word && h('p', { class: 'answer-word' }, japanese(word, { tappable: false, cls: 'show-rt' }), h('span', {}, meaning)),
-        english && h('p', { class: 'english' }, english),
-        chance && h('p', { class: 'english' }, 'You get a second chance at this one before the story.'),
-        hinted && right && h('p', { class: 'english' }, 'You used a hint, so this word will come back sooner.')),
-      speak && speakButton(speak)),
+  const panel = h('section', { class: `feedback ${right ? 'right' : 'wrong'}`, 'aria-live': 'polite' },
+    catSays(reply),
+    h('div', { class: 'outcome' },
+      h('p', { class: 'verdict' }, right ? '✓ Right' : '✗ Not quite'),
+      word && h('p', { class: 'answer-word' }, japanese(word, { tappable: false, cls: 'show-rt' }), h('span', {}, meaning)),
+      english && h('p', { class: 'english' }, english),
+      chance && h('p', { class: 'english' }, 'You get a second chance at this one before the story.'),
+      hinted && right && h('p', { class: 'english' }, 'You used a hint, so this word will come back sooner.'),
+      speak && h('div', { class: 'listen' }, speakButton(word, { label: 'Word' }), speakButton(speak, { label: 'Sentence' }))),
     next, report(about));
   setTimeout(() => { next.focus({ preventScroll: true }); panel.scrollIntoView({ block: 'end', behavior: 'smooth' }); }, 60);
   return panel;
@@ -83,6 +85,8 @@ function question(ex, ctx) {
   ctx.stage.append(h('h1', { class: 'prompt' }, PROMPT[ex.type]));
   if (ex.picture) ctx.stage.append(h('div', { class: 'picture' }, art(icon(ex.picture))));
   ctx.stage.append(text);
+  const hides = testsReading || ex.type === 'gap'; // hearing it would give the answer away
+  if (!hides) text.append(speakHere(ex.text) || '');
   if (ex.ref) ctx.stage.append(h('p', { class: 'ref', lang: 'ja' }, ex.ref));
 
   const finish = (right) => {
@@ -93,19 +97,23 @@ function question(ex, ctx) {
       const filled = japanese(ex.text, { tag: 'p', cls: 'sentence' });
       text.replaceWith(filled);
       filled.querySelector('.target').classList.add('open');
+      filled.append(speakHere(ex.text) || '');
     } else text.querySelector('.target').classList.add('open');
+    if (testsReading) text.append(speakHere(ex.text) || '');
     const reply = ctx.record({ about: ex.about, skill: SKILL[ex.type], word: ex.word, meaning: ex.meaning, right, hinted });
     ctx.dock.append(feedback({ ...ex, about: `${plain(ex.word)} (${kana(ex.word)}): ${plain(ex.text)}`, reply, chance: !right && !ex.again, right, hinted, speak: ex.text, onNext: ctx.next, last: ctx.last }));
   };
   return finish;
 }
 
+const withSpeaker = (el, src) => { el.append(speakHere(src) || ''); return el; };
+
 /** Shows a word before it is asked about. Nothing is scored. */
 function meet(ex, ctx) {
   ctx.stage.append(h('h1', { class: 'prompt' }, ex.seen ? 'Let\u2019s look at this one again' : 'Here is a new word'),
     h('div', { class: 'meet' }, ex.picture && art(icon(ex.picture)),
-      japanese(ex.word, { tappable: false, cls: 'show-rt meet-word' }), h('p', { class: 'meet-meaning' }, ex.meaning), speakButton(ex.word)),
-    japanese(ex.text, { tag: 'p', cls: 'sentence' }), h('p', { class: 'english' }, ex.english));
+      japanese(ex.word, { tappable: false, cls: 'show-rt meet-word' }), h('p', { class: 'meet-meaning' }, ex.meaning), speakButton(ex.word, { name: 'Read this word aloud' })),
+    withSpeaker(japanese(ex.text, { tag: 'p', cls: 'sentence' }), ex.text), h('p', { class: 'english' }, ex.english));
   if (ex.ref) ctx.stage.append(h('p', { class: 'ref', lang: 'ja' }, ex.ref));
   ctx.dock.append(h('button', { class: 'primary', type: 'button', onclick: ctx.next }, 'Got it, next'));
 }
@@ -156,9 +164,9 @@ function typing(ex, ctx) {
 }
 
 /** Bible verses, always shown whole and unchanged, with the meaning a tap away. */
-function verses(list) {
-  const box = h('div', { class: 'verses' }, list.map((v) => h('div', { class: 'verse' },
-    h('span', { class: 'ref', lang: 'ja' }, v.ref), japanese(v.text, { tag: 'p' }), h('p', { class: 'meaning' }, v.english))));
+function verses(list, texts) {
+  const box = h('div', { class: 'verses' }, list.map((v, i) => h('div', { class: 'verse' },
+    h('span', { class: 'ref', lang: 'ja' }, v.ref), texts[i].p, h('p', { class: 'meaning' }, v.english))));
   const button = h('button', {
     class: 'reveal', type: 'button', 'aria-pressed': 'false',
     onclick: () => { const on = box.classList.toggle('with-meaning'); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? 'Hide the English meaning' : 'Show the English meaning'; },
@@ -167,10 +175,11 @@ function verses(list) {
 }
 
 function story(ex, ctx) {
+  const texts = (ex.paragraphs || ex.verses.map((v) => v.text)).map(aloud);
   const body = h('article', { class: 'story' },
     art(storyArt(ex.art)),
-    h('div', { class: 'story-head' }, japanese(ex.title, { tag: 'h1', cls: 'story-title' }), speakButton((ex.paragraphs || ex.verses.map((v) => v.text)).join(''))),
-    ex.verses ? verses(ex.verses) : ex.paragraphs.map((p) => japanese(p, { tag: 'p' })));
+    h('div', { class: 'story-head' }, japanese(ex.title, { tag: 'h1', cls: 'story-title' }), speakButton(texts.flatMap((t) => t.parts), { name: ex.verses ? 'Read the whole passage aloud' : 'Read the whole story aloud' })),
+    ex.verses ? verses(ex.verses, texts) : texts.map((t) => t.p));
   ctx.stage.append(body);
 
   let at = 0;
@@ -179,7 +188,7 @@ function story(ex, ctx) {
     const q = ex.questions[at];
     ctx.dock.replaceChildren(
       h('p', { class: 'count' }, `Question ${at + 1} of ${ex.questions.length}`),
-      japanese(q.prompt, { tag: 'p', cls: 'story-question' }),
+      withSpeaker(japanese(q.prompt, { tag: 'p', cls: 'story-question' }), q.prompt),
       choiceGrid(q.choices, (right) => {
         const reply = ctx.record({ story: true, right, key: ex.key });
         const lastQ = at === ex.questions.length - 1;

@@ -33,6 +33,8 @@ export function problems(src) {
 }
 
 export const plain = (src) => parse(src).map((t) => t.plain ?? t.parts.map((p) => p.base).join('')).join('');
+/** Every kanji followed by its reading, with nothing else marked: 主(しゅ)は. */
+export const marked = (src) => parse(src).map((t) => t.plain ?? t.parts.map((p) => (p.rt ? `${p.base}(${p.rt})` : p.base)).join('')).join('');
 export const kana = (src) => parse(src).map((t) => t.plain ?? t.parts.map((p) => p.rt || p.base).join('')).join('');
 
 const tip = h('div', { class: 'tip', role: 'status' });

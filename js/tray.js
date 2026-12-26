@@ -5,11 +5,23 @@ import { icon } from './icons.js';
 import { lookOf } from './store.js';
 import { coin } from './shop.js';
 import { PER_DISH, bondWith } from './company.js';
+import { japanese } from './text.js';
+import { speakHere } from './voice.js';
+import { answerSound } from './sound.js';
 
 /** Friendship hearts, filled and empty. */
 export function hearts(guest) {
   const { hearts: n, of } = bondWith(guest.id);
   return h('span', { class: 'hearts', role: 'img', 'aria-label': `Friendship ${n} of ${of}` }, h('b', {}, '♥'.repeat(n)), '♥'.repeat(of - n));
+}
+
+/** The customer beside a speech bubble. Everything in the bubble is theirs; nothing about the question goes in it. */
+export function catSays(reply, { tappable = true, cls = '' } = {}) {
+  return h('div', { class: `cat-says${reply.told ? ' told' : ''} ${cls}` },
+    h('div', { class: 'guest' }, art(face(reply.look)), reply.served && art(icon(reply.served.icon))),
+    h('div', { class: 'bubble' }, reply.told && h('small', { class: 'served-note' }, '♥ You are closer friends now'),
+      h('p', {}, japanese(reply.jp, { tappable, cls: 'show-rt' }), speakHere(reply.jp, 'Read what they said aloud')),
+      reply.told ? h('small', {}, reply.en) : reply.served && h('small', { class: 'served-note' }, 'Order served! +5')));
 }
 
 export function trayStrip({ guest, tray }) {
@@ -28,6 +40,7 @@ export function trayStrip({ guest, tray }) {
   draw();
   /** Show what an answer did. */
   const react = ({ gained, served, kind }) => {
+    answerSound({ served, kind });
     draw(served, kind !== 'wrong');
     const now = hearts(guest); love.replaceWith(now); love = now;
     if (!gained) return;
