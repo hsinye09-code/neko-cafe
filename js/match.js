@@ -1,6 +1,7 @@
 // Matching games: tap a word, then its meaning (or its reading). Two rounds of five, or four when a topic is hard.
 import { h, art } from './dom.js';
-import { japanese, plain, kana } from './text.js';
+import { japanese, plain, kana, hideTip } from './text.js';
+import { stopSpeaking } from './voice.js';
 import { icon } from './icons.js';
 import { show, lessonHeader } from './frame.js';
 import { hasKanji, pick, score } from './mastery.js';
@@ -10,13 +11,23 @@ import { trayStrip, catSays } from './tray.js';
 import { play as playSound } from './sound.js';
 
 
-/** A customer's order or new friendship line, shown over the heading without stopping the game. */
-function news(strip, reply) {
-  document.querySelector('.news')?.remove();
-  const card = h('div', { class: 'news', role: 'status' }, catSays(reply, { tappable: false }));
-  card.addEventListener('click', () => card.remove());
-  strip.append(card);
-  setTimeout(() => card.remove(), reply.told ? 5000 : 2200);
+/**
+ * What a customer says, over the board. It stays until you close it or tap outside it.
+ * after: put it away by itself after this many milliseconds, unless you touch it first.
+ */
+function says(page, reply, { after, onClose = () => {} } = {}) {
+  let timer;
+  const close = () => { if (!veil.isConnected) return; clearTimeout(timer); stopSpeaking(); veil.remove(); onClose(); };
+  const shut = h('button', { class: 'close', type: 'button', 'aria-label': 'Close', onclick: close }, '×');
+  const card = h('div', { class: 'news', role: 'dialog', 'aria-label': 'What they said' }, catSays(reply), shut);
+  const veil = h('div', { class: 'veil' }, card);
+  // Its own taps stay inside, so a tap outside only closes it and never picks a tile by accident.
+  veil.addEventListener('click', (e) => { if (!card.contains(e.target)) { e.stopPropagation(); hideTip(); close(); } });
+  veil.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  card.addEventListener('pointerdown', () => clearTimeout(timer));
+  page.append(veil);
+  shut.focus({ preventScroll: true });
+  if (after) timer = setTimeout(close, after);
 }
 
 /** kind: 'words' matches meanings, 'kanji' matches readings. pictures: 'both' | 'text' | 'pictures'. */
@@ -57,15 +68,14 @@ export function matchGame(topic, kind, pictures, { easy, onClose, onDone }) {
         results.push({ word: asked.jp, meaning: asked.en, right, skill });
         const reply = company.answer({ right: true, hinted: !right });
         strip.react(reply);
-        if (reply.served && left > 1) news(strip.el, reply);
+        if (reply.served && left > 1) says(board.parentNode, reply);
         const reads = kana(asked.jp);
         status.className = 'match-status right'; status.replaceChildren('✓ ', h('b', { lang: 'ja' }, plain(asked.jp)), ` ${reads === plain(asked.jp) ? '' : `(${reads}) `}${asked.en}`);
         left -= 1;
         if (!left) {
           board.classList.add('cleared');
-          // Leave the finished board up long enough to read the last pair.
-          board.after(h('div', { class: 'board-cheer' }, catSays({ ...reply, look: { ...reply.look, eyes: 'happy' } }, { tappable: false })));
-          setTimeout(() => { if (board.isConnected) { if (at + 1 < rounds.length) play(at + 1); else onDone(results, company); } }, reply.told ? 3600 : 2200);
+          // Leave the finished board up long enough to read the last pair. An order or a new friendship line waits for you.
+          says(board.parentNode, { ...reply, look: { ...reply.look, eyes: 'happy' } }, { after: reply.served || reply.told ? 0 : 2200, onClose: () => { if (at + 1 < rounds.length) play(at + 1); else onDone(results, company); } });
         }
       } else {
         missed.add(asked);

@@ -11,11 +11,12 @@ export const SPEEDS = { natural: 1, slow: 0.75 };
 /* ---------- What is said ---------- */
 
 const READING = /([\u4E00-\u9FFF々]+)\(([ぁ-んー]+)\)/g;
-const SWAPS = [...INSTEAD, ...AS_KANA.map((w) => [w, w.replace(READING, '$2')])];
+const inKana = (w) => [w, w.replace(READING, '$2')];
+const SWAPS = [...INSTEAD, ...AS_KANA.map(inKana)];
 /** The text as the voice should get it: kanji, with kana only for the few words it would misread. */
 export function spoken(src) {
   let text = marked(src);
-  for (const [from, to] of SWAPS) if (text.includes(from)) text = text.replace(new RegExp(`(^|[^\u4E00-\u9FFF々])${from.replace(/[()]/g, '\\$&')}`, 'g'), (_, before) => before + to);
+  for (const [from, to] of [...state.misread.map(inKana), ...SWAPS]) if (text.includes(from)) text = text.replace(new RegExp(`(^|[^\u4E00-\u9FFF々])${from.replace(/[()]/g, '\\$&')}`, 'g'), (_, before) => before + to);
   return text.replace(READING, '$1').replace(/([、。！？」])?／/g, (_, stop) => stop || '、');
 }
 /** Splits text into sentences, keeping a quotation together with the "he said" that follows it. */

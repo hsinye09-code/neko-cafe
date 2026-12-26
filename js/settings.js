@@ -82,6 +82,7 @@ function voiceCard() {
       choices('chips', 'Speed', [['natural', 'Natural speed'], ['slow', 'Slower']], state.speed in SPEEDS ? state.speed : 'natural', (id) => { setChoice('speed', id); draw(); }),
       all.length > 1 ? h('div', {}, h('p', {}, 'Voice, the most natural first:'), choices('chips voices', 'Voice', all.map((v) => [v.voiceURI, voiceName(v)]), used.voiceURI, (id) => { setChoice('voice', id); draw(); })) : h('p', {}, `Voice: ${voiceName(used)}`),
       h('div', { class: 'listen' }, speakButton('今日(きょう)は雨(あめ)なので、橋(はし)の近(ちか)くの店(みせ)で飴(あめ)を買(か)いました。', { label: 'Try this voice' })),
+      h('p', {}, 'If the voice and the furigana disagree, trust the furigana. Tap the word, then “Voice says it differently?”, and it will read the furigana from then on.'),
       h('p', { class: 'note' }, 'iPhones can download better voices under Settings, Accessibility, Read & Speak (Spoken Content on older versions), Voices, Japanese. Not every downloaded voice is offered to web apps. If a new one shows up here, choose it.')]));
   };
   draw();

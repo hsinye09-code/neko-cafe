@@ -2,7 +2,7 @@
 // Opening the app with ?play=name gives a playtester their own save, so practice runs never touch your real progress.
 export const PLAYER = new URLSearchParams(globalThis.location?.search).get('play')?.replace(/[^a-z0-9-]/g, '').slice(0, 20);
 export const KEY = PLAYER ? `neko-play-${PLAYER}` : 'neko-cafe-1';
-const START = { points: 60, owned: ['matcha', 'dango', 'ginger', 'grey'], off: [], looks: {}, pace: {}, played: {}, words: {}, days: {}, read: {}, mode: 'full', show: 'both', goal: '', newest: '', partner: '', bond: {}, today: { day: '', did: {} }, left: {}, flags: [], venue: 'cafe', loved: [], hushed: [], chatty: 'some', voice: '', speed: 'natural', sound: true };
+const START = { points: 60, owned: ['matcha', 'dango', 'ginger', 'grey'], off: [], looks: {}, pace: {}, played: {}, words: {}, days: {}, read: {}, mode: 'full', show: 'both', goal: '', newest: '', partner: '', bond: {}, today: { day: '', did: {} }, left: {}, flags: [], venue: 'cafe', loved: [], hushed: [], chatty: 'some', voice: '', speed: 'natural', sound: true, misread: [] };
 
 // words: { word: [meaning level, reading level, day meaning last rose, day reading last rose] }, levels 0 to 3
 // bond: { customer: dishes served while studying }
@@ -28,7 +28,7 @@ export function readSave(text) {
         today: raw.today && isDay(raw.today.day) ? { day: raw.today.day, did: entries(raw.today.did, num) } : { day: '', did: {} },
         left: entries(raw.left, num), flags: Array.isArray(raw.flags) ? strings(raw.flags).slice(-100) : [],
         chatty: ['often', 'some', 'rare', 'never'].includes(raw.chatty) ? raw.chatty : 'some',
-        voice: typeof raw.voice === 'string' ? raw.voice.slice(0, 200) : '', speed: raw.speed === 'slow' ? 'slow' : 'natural', sound: raw.sound !== false,
+        voice: typeof raw.voice === 'string' ? raw.voice.slice(0, 200) : '', speed: raw.speed === 'slow' ? 'slow' : 'natural', sound: raw.sound !== false, misread: Array.isArray(raw.misread) ? strings(raw.misread).filter((w) => /^[\u3041-\u30FF\u3005\u4E00-\u9FFF()]{3,60}$/.test(w)).slice(-500) : [],
         venue: typeof raw.venue === 'string' ? raw.venue : 'cafe', loved: Array.isArray(raw.loved) ? strings(raw.loved).slice(-3000) : [], hushed: Array.isArray(raw.hushed) ? strings(raw.hushed).slice(-3000) : [],
       };
     }
@@ -102,6 +102,8 @@ export function gift(points) { (state.days[dayKey()] ||= [0, 0])[0] += points; s
 /** Left a lesson part-way. Finishing one in the same topic clears it. */
 export function noteLeft(topic) { state.left[topic] = (state.left[topic] || 0) + 1; save({ left: topic }); }
 export function flag(text) { if (!state.flags.includes(text)) state.flags = [...state.flags, text].slice(-100); save({ flag: text }); }
+/** A word the phone's voice reads wrongly, such as 灯籠(とうろう). It gets the kana from now on. */
+export function noteMisread(word) { if (!state.misread.includes(word)) setChoice('misread', [...state.misread, word]); flag(`Voice misreads ${word}`); }
 export function clearFlags() { state.flags = []; save({ flags: [] }); }
 /** Everything as text, for the automatic copy. */
 export const backup = () => JSON.stringify({ app: 'neko-cafe', ...state });

@@ -6,6 +6,7 @@
 //   *[...]  the word a question is about
 import { h } from './dom.js';
 import { meaningOf } from './glossary.js';
+import { state, noteMisread } from './store.js';
 
 const TOKEN = /(\*?)\[([^\]|]+)(?:\|([^\]]*))?\]|([^[*]+)/g;
 const PART = /([\u4E00-\u9FFF々]+)\(([ぁ-んー]+)\)|([^()\u4E00-\u9FFF々]+|[\u4E00-\u9FFF々]+)/g;
@@ -40,10 +41,19 @@ export const kana = (src) => parse(src).map((t) => t.plain ?? t.parts.map((p) =>
 const tip = h('div', { class: 'tip', role: 'status' });
 export function hideTip() { tip.remove(); document.querySelectorAll('.word.glossed').forEach((w) => w.classList.remove('glossed')); }
 
-function showTip(word, gloss) {
+/** Where something can be read aloud, a word can be put right if the voice says it differently from its furigana. */
+function misreadButton(written) {
+  if (!written.includes('(') || !document.querySelector('.speak:not([hidden])')) return null;
+  const says = () => `The voice now gets ${kana(`[${written}]`)}`;
+  if (state.misread.includes(written)) return h('small', {}, says());
+  const b = h('button', { type: 'button', onclick: (e) => { e.stopPropagation(); noteMisread(written); b.replaceWith(h('small', { role: 'status' }, says())); } }, 'Voice says it differently?');
+  return b;
+}
+
+function showTip(word, gloss, written) {
   hideTip();
   word.classList.add('glossed');
-  tip.textContent = gloss;
+  tip.replaceChildren(...[gloss, misreadButton(written)].filter(Boolean));
   document.body.append(tip);
   const lines = word.getClientRects();
   const box = lines[lines.length - 1];
@@ -68,7 +78,8 @@ export function japanese(src, { tappable = true, onHint, targetGloss = true, bla
     if (t.target && blank) { root.append(h('span', { class: 'blank', 'aria-label': 'blank' }, '\u3000\u3000\u3000')); continue; }
     if (!tappable) { root.append(h('span', { class: 'word still' }, ruby(t.parts))); continue; }
 
-    const gloss = t.gloss || meaningOf(t.parts.map((p) => (p.rt ? `${p.base}(${p.rt})` : p.base)).join(''));
+    const written = t.parts.map((p) => (p.rt ? `${p.base}(${p.rt})` : p.base)).join('');
+    const gloss = t.gloss || meaningOf(written);
     const hasKanji = t.parts.some((p) => p.rt);
     const word = h('span', { class: `word${t.target ? ' target' : ''}`, tabindex: '0', role: 'button' }, ruby(t.parts));
     const tap = () => {
@@ -78,7 +89,7 @@ export function japanese(src, { tappable = true, onHint, targetGloss = true, bla
       if (t.target && onHint) onHint();
       if (!shown) { hideTip(); word.classList.add('open'); }
       // The word being asked about takes a second tap for its meaning. Any other word shows both at once.
-      if (gloss && (shown || !t.target) && (!t.target || targetGloss || root.dataset.answered)) showTip(word, gloss);
+      if (gloss && (shown || !t.target) && (!t.target || targetGloss || root.dataset.answered)) showTip(word, gloss, written);
       word.setAttribute('aria-label', t.parts.map((p) => p.rt || p.base).join(''));
     };
     word.addEventListener('click', (e) => { e.stopPropagation(); tap(); });
