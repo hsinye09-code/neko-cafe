@@ -1,5 +1,6 @@
 // Meanings for words written without one, such as 飲(の)んだ. A lesson word or a [word|meaning] explains itself.
 export const MEANINGS = `
+一杯(いっぱい):one cup, a drink; 故郷(こきょう):home town, homeland; 夜風(よかぜ):night breeze; 騒(さわ):noisy, make a fuss; 柱(はしら):pillar; 安全(あんぜん):safe; 師匠(ししょう):teacher, master; 顔色(かおいろ):complexion, how someone looks; 地元(じもと):local area, home town; 絶対(ぜったい):definitely;
 借(か):borrow, rent; 絞(しぼ):squeeze, narrow down; 最寄(もよ):nearest; 二食付(にしょくつ):with two meals; 素泊(すど):staying without meals; 朝食付(ちょうしょくつ):with breakfast
 乗(の):get on, ride; 下(くだ):give me (please); 下(した):under, below; 強(つよ):strong; 持(も):hold, have; 立(た):stand; 温(あたた):warm; 食(た):eat; 少(すこ):a little; 休(やす):rest
 四(よっ):four; 集(あつ):gather; 危(あぶ):dangerous; 来(き):come; 来(く):come; 来(こ):come; 古(ふる):old; 失敗(しっぱい)した:failed; 肩(かた)を落(お)とす:slump your shoulders; 宝物(たからもの):treasure
