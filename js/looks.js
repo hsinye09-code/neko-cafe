@@ -2,6 +2,7 @@
 import { box, poly, P, S, pts, onLeft, onRight, HOME_LOOK, MAKE, COUNTER_H, ROOM_X, ROOM_Y } from './room.js';
 import { LINE } from './line.js';
 import { ICONS } from './icons.js';
+import { nationLooks } from './looks2.js';
 
 const FONT = 'Hiragino Maru Gothic ProN, BIZ UDPGothic, Yu Gothic UI, Meiryo, sans-serif';
 const strip = (x, text, i) => `<g transform="translate(${x} 0)"><rect width="12" height="${text.length * 11 + 6}" fill="#FFFDF8" ${S}/>${[...text].map((c, n) => `<text x="6" y="${12 + n * 11}" text-anchor="middle" font-size="9.500" font-weight="700" font-family="${FONT}" fill="${i % 2 ? '#34497A' : '#C4423B'}">${c}</text>`).join('')}</g>`;
@@ -105,6 +106,7 @@ export const LOOKS = {
     furniture: { pass: box(-0.32, -0.5, 0.64, 1, COUNTER_H, '#E0BE8A', '#A98560', '#94714F'), table: MAKE.barrel('#EBD3A2', '#A98560', '#8CBF5F'), cushion: MAKE.toadstool('#E4705F'), cushion2: MAKE.toadstool('#E9A94C') },
   },
 };
+Object.assign(LOOKS, nationLooks({ HOME, COUNTER }));
 export const lookOfPlace = (id) => LOOKS[id] || LOOKS.cafe;
 
 /** A little shopfront, for the shop. */

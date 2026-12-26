@@ -110,9 +110,9 @@ export function roomBackground(date = new Date(), look = HOME_LOOK) {
     + poly([P(0, Y, WALL), P(0, 0, WALL), P(X, 0, WALL), P(X, -T, WALL), P(-T, -T, WALL), P(-T, Y, WALL)], look.top)
     + poly([P(-T, Y), P(0, Y), P(0, Y, WALL), P(-T, Y, WALL)], beam) + poly([P(X, -T), P(X, 0), P(X, 0, WALL), P(X, -T, WALL)], beam)
     + `<path d="M${pts([P(0, 0), P(0, 0, WALL)])}" ${S}/>`
-    + onLeft(6.7, 86, shelf) + SHELVES.map((z) => onLeft(SHELF_Y, z, `<rect x="0" y="0" width="94" height="6" rx="2" fill="${beam}" ${S}/>`)).join('') + onLeft(5.9, 138, sign)
+    + onLeft(6.7, 86, shelf) + SHELVES.map((z) => onLeft(SHELF_Y, z, `<rect x="0" y="0" width="94" height="6" rx="2" fill="${beam}" ${S}/>`)).join('')
     + (look.open ? '' : [1.1, 6.4].map((x) => onRight(x, 126, windowArt(skyFor(date), season, look.frame, look.round))).join('')) + onRight(3.8, 104, door)
-    + (look.over || '') + kitchen(look);
+    + (look.over || '') + onLeft(5.9, 138, sign) + kitchen(look);
 }
 
 /* ---------- Furniture that cats can walk behind ---------- */

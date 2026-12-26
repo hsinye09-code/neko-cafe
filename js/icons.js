@@ -3,6 +3,7 @@ import { LINE } from './line.js';
 import { MORE } from './icons2.js';
 import { MORE2 } from './icons3.js';
 import { MORE3 } from './icons4.js';
+import { MORE4 } from './icons5.js';
 
 const L = `stroke="${LINE}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 const steam = `<g fill="none" stroke="#9DB8B0" stroke-width="3.500" stroke-linecap="round"><path d="M38 28q-6-7 0-13t0-12M50 28q-6-7 0-13t0-12M62 28q-6-7 0-13t0-12"/></g>`;
@@ -109,7 +110,7 @@ export const ICONS = {
   potion: `
     <path d="M40 24H60V40C78 46 84 58 82 70Q80 88 62 88H38Q20 88 18 70C16 58 22 46 40 40Z" fill="#E6F4F7" ${L}/><path d="M22 60Q36 54 50 60T78 60C80 74 76 84 62 84H38C24 84 20 74 22 60Z" fill="#B48BE0"/>
     <path d="M40 10H60V24H40Z" fill="#C08A5C" ${L}/><path d="M36 24H64" stroke="${LINE}" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="70" r="4.500" fill="#E3CBF7"/><circle cx="58" cy="74" r="3.500" fill="#E3CBF7"/><circle cx="54" cy="50" r="3" fill="#B48BE0"/><path d="M28 56Q30 50 36 47" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
-  ...MORE, ...MORE2, ...MORE3,
+  ...MORE, ...MORE2, ...MORE3, ...MORE4,
 };
 
 export function icon(name) {
